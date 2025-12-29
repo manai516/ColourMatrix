@@ -3,13 +3,12 @@ import java.util.Scanner;
 
 public class ColourMatrix {
     public static final int SIZE = 8;
-    public static final char EMPTY = ' ';
 
     public static void main(String[] args) {
         int[][] colours = new int[SIZE][SIZE];
         int[][] rotatedColours = new int[SIZE][SIZE];
         int[][] doubleRotated = new int[SIZE][SIZE];
-        int[][] rotatedDoubleRotated =  new int[SIZE][SIZE];
+        int[][] tripleRotated = new int[SIZE][SIZE];
 
         Random random = new Random();
         Scanner input = new Scanner(System.in);
@@ -39,41 +38,34 @@ public class ColourMatrix {
 
         for (int i = 0; i < SIZE; i++) {
             for (int j = 0; j < SIZE; j++) {
-                rotatedDoubleRotated[j][SIZE - 1 - i] = doubleRotated[i][j];
+                tripleRotated[j][SIZE - 1 - i] = doubleRotated[i][j];
             }
         }
+
+        System.out.println("Исходная матрица:");
+        printMatrix(colours);
+        System.out.println();
 
         if (turns == 1) {
-            printColours(colours);
-            System.out.println();
-            rotatedMatrix(rotatedColours);
+            System.out.println("Поворот на 90°:");
+            printMatrix(rotatedColours);
         } else if (turns == 2) {
-            printColours(colours);
-            System.out.println();
-            rotatedMatrix(doubleRotated);
+            System.out.println("Поворот на 180°:");
+            printMatrix(doubleRotated);
         } else if (turns == 3) {
-            printColours(colours);
-            System.out.println();
-            rotatedMatrix(rotatedDoubleRotated);
+            System.out.println("Поворот на 270°:");
+            printMatrix(tripleRotated);
         } else {
-            System.out.println("Неверный выбор, повторите еще раз! (Варианты выбора: 1, 2 или 3)");
+            System.out.println("Неверный выбор. Доступны только 1, 2 или 3.");
         }
+
+        input.close();
     }
 
-
-    public static void printColours(int[][] colours) {
+    public static void printMatrix(int[][] matrix) {
         for (int i = 0; i < SIZE; i++) {
             for (int j = 0; j < SIZE; j++) {
-                System.out.format("%4d", colours[i][j] + EMPTY);
-            }
-            System.out.println();
-        }
-    }
-
-    public static void rotatedMatrix(int[][] rotatedColours) {
-        for (int i = 0; i < SIZE; i++) {
-            for (int j = 0; j < SIZE; j++) {
-                System.out.format("%4d", rotatedColours[i][j] + EMPTY);
+                System.out.printf("%4d", matrix[i][j]);
             }
             System.out.println();
         }
